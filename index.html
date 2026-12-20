@@ -206,6 +206,7 @@ footer :focus-visible,.book :focus-visible{outline-color:var(--paper)}
 .book > div{max-width:60ch}
 .book p.proof{margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(232,226,212,.25);font-style:italic;color:#E59B86}
 .book > div p{max-width:56ch}.book h2.an{margin-bottom:.3rem}
+[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body>
@@ -344,5 +345,20 @@ footer :focus-visible,.book :focus-visible{outline-color:var(--paper)}
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  /* in-page links: scroll to the section without adding #name to the address bar */
+  var sm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  document.addEventListener('click',function(e){
+    var l=e.target.closest('a[href^="#"]');if(!l||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var id=l.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(!t)return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:sm,block:'start'});
+    if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+    t.focus({preventScroll:true});
+  });
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+})();
+</script>
 </body>
 </html>
